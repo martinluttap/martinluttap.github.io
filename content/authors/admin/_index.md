@@ -123,4 +123,17 @@ highlight_name: true
 I am a 4th-year Computer Science Ph.D. student at the [University of Chicago](https://cs.uchicago.edu), co-advised by [Robert L. Grossman](https://rgrossman.com/about.html) and [Haryadi Gunawi](http://people.cs.uchicago.edu/~haryadi/). I also work closely with [In Kee Kim](https://cobweb.cs.uga.edu/~kim/) of the University of Georgia and several awesome teams of the [Genomics Data Commons (GDC)](https://gdc.cancer.gov) project. My research focuses on designing and building novel systems support for next-generation genomics data processing. 
 
 Prior to joining UChicago CS, I received my bachelor with distinction from [Bandung Institute of Technology (ITB)](https://www.itb.ac.id/?n=1703007022), Indonesia. 
+
+**Email**: martinluttap\<AT\>uchicago\<DOT\>edu
+
+---
+
+#### **News**
+- **\[2023/12\]** Presented [CNT](http://localhost:1313/publication/cnt-bibe-23/) at [BIBE 2023](https://bibe.conferences.computer.org/2023/)! Audio recording is [available here](./uploads/bibe23-cnt.mp4).  
+- **\[2023/10\]** [CNT](http://localhost:1313/publication/cnt-bibe-23/), our semi-automated translator from [CWL](https://www.commonwl.org) to [Nextflow](https://www.nextflow.io), is accepted at [BIBE 2023](https://bibe.conferences.computer.org/2023/)! 
+- **\[2020/09\]** Started my PhD program at University of Chicago! 
+
+---
+---
+
 {style="text-align: justify;"}
