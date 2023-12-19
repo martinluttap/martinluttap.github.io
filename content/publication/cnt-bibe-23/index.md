@@ -21,6 +21,8 @@ links:
   url: https://ucare.cs.uchicago.edu/pdf/bibe23-cnt.pdf
 - name: Slides
   url: https://ucare.cs.uchicago.edu/slides/bibe23-cnt.pptx
+- name: Talk
+  url: https://drive.google.com/file/d/170eTjfVR5o_ECCy-Dsukvb8Ycd-MxRP8/view?usp=share_link
 
 date: '2023-10-19'
 # doi: 'https://dl.acm.org/doi/10.1145/3477132.3483573'
