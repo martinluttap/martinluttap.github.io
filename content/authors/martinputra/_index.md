@@ -10,12 +10,12 @@ last_name: Putra
 superuser: true
 
 # Role/position/tagline
-role: PhD Student
+# role: PhD Student
 
 # Organizations/Affiliations to show in About widget
-organizations:
-  - name: University of Chicago
-    url: https://www.uchicago.edu
+# organizations:
+#   - name: University of Chicago
+#     url: https://www.uchicago.edu
 
 # Short bio (displayed in user profile at end of posts)
 # bio: My research interests include distributed robotics, mobile computing and programmable matter.

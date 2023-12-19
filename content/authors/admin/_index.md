@@ -129,7 +129,7 @@ Prior to joining UChicago CS, I received my bachelor with distinction from [Band
 ---
 
 #### **News**
-- **\[2023/12\]** Presented [CNT](http://localhost:1313/publication/cnt-bibe-23/) at [BIBE 2023](https://bibe.conferences.computer.org/2023/)! Audio recording is [available here](./uploads/bibe23-cnt.mp4).  
+- **\[2023/12\]** Presented [CNT](http://localhost:1313/publication/cnt-bibe-23/) at [BIBE 2023](https://bibe.conferences.computer.org/2023/)! Audio recording is [available here](https://drive.google.com/file/d/170eTjfVR5o_ECCy-Dsukvb8Ycd-MxRP8/view?usp=share_link).  
 - **\[2023/10\]** [CNT](http://localhost:1313/publication/cnt-bibe-23/), our semi-automated translator from [CWL](https://www.commonwl.org) to [Nextflow](https://www.nextflow.io), is accepted at [BIBE 2023](https://bibe.conferences.computer.org/2023/)! 
 - **\[2020/09\]** Started my PhD program at University of Chicago! 
 
