@@ -21,9 +21,11 @@ authors:
 # Custom links (uncomment lines below)
 links:
 - name: PDF
-  url: https://dl.acm.org/doi/10.1145/3477132.3483573
-# - name: Slides
-#   url: https://ucare.cs.uchicago.edu/slides/bibe23-cnt.pptx
+  url: https://ucare.cs.uchicago.edu/pdf/sosp21-ioda.pdf
+- name: Slides
+  url: https://ucare.cs.uchicago.edu/slides/sosp21-ioda.pptx
+- name: Code
+  url: https://github.com/vtess/IODA-SOSP21-AE
 
 date: '2021-10-16'
 # doi: 'https://dl.acm.org/doi/10.1145/3477132.3483573'
