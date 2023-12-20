@@ -7,8 +7,8 @@ title: 'CNT: Semi-Automatic Translation from CWL to Nextflow for Genomic Workflo
 authors:
 - martinputra
 - In Kee Kim
-- Robert L. Grossman
 - Haryadi S. Gunawi
+- Robert L. Grossman
 
 # Author notes (optional)
 # author_notes:
