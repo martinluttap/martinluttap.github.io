@@ -120,9 +120,9 @@ social:
 highlight_name: true
 ---
 
-I am a 4th-year Computer Science Ph.D. student at the [University of Chicago](https://cs.uchicago.edu), co-advised by [Robert L. Grossman](https://rgrossman.com/about.html) and [Haryadi Gunawi](http://people.cs.uchicago.edu/~haryadi/). I also work closely with [In Kee Kim](https://cobweb.cs.uga.edu/~kim/) of the University of Georgia and several awesome teams of the [Genomics Data Commons (GDC)](https://gdc.cancer.gov) project. My research focuses on designing and building novel systems support for next-generation genomics data processing. 
+I am a Computer Science Ph.D. student at the [University of Chicago](https://cs.uchicago.edu), co-advised by [Robert L. Grossman](https://rgrossman.com/about.html) and [Haryadi Gunawi](http://people.cs.uchicago.edu/~haryadi/). I also work closely with [In Kee Kim](https://cobweb.cs.uga.edu/~kim/) of the University of Georgia. 
 
-Prior to joining UChicago CS, I received my bachelor with distinction from [Bandung Institute of Technology (ITB)](https://www.itb.ac.id/?n=1703007022), Indonesia. 
+My current research focuses on vertical scaling & resource reclamation techniques. Specifically, I work on automatically scaling the CPU and memory usage of genomics applications to reduce execution time. In the past, I have also worked on storage systems and cluster scheduling.
 
 **Email**: martinluttap\<AT\>uchicago\<DOT\>edu
 
