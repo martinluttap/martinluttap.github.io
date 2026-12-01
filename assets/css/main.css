@@ -1,0 +1,200 @@
+:root {
+  --label-col: 11rem;
+  --ink: #1f3a5f;
+  --ink-hover: #14273f;
+  --ink-tint: #e8eef6;
+  --text: #1c1c1e;
+  --text-2: #55575c;
+  --text-3: #7a7c82;
+  --rule: #e6e6e6;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --serif: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #9fbbe0;
+    --ink-hover: #c3d5ee;
+    --ink-tint: #1d2836;
+    --text: #e8e6e1;
+    --text-2: #b0aea8;
+    --text-3: #8a8883;
+    --rule: #2e2d2a;
+    --bg: #161615;
+    --surface: #1e1e1c;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a { color: var(--ink); text-decoration: none; }
+a:hover { color: var(--ink-hover); text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+
+.page { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Section links */
+.sitenav {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+.sitenav-inner {
+  max-width: 920px; margin: 0 auto; padding: 0 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  height: 3rem;
+}
+.sitenav ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; gap: 1.25rem; font-size: 0.88rem;
+  overflow-x: auto; scrollbar-width: none;
+}
+.sitenav ul::-webkit-scrollbar { display: none; }
+.sitenav li a { color: var(--text-2); white-space: nowrap; }
+.sitenav li a:hover { color: var(--ink); }
+
+h1, h2 { font-family: var(--serif); font-weight: 600; color: var(--text); }
+
+/* Intro */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-areas: "name photo" "meta photo" "contact photo" "summary photo";
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: 2rem;
+  min-height: 280px; /* shortest the photo gets */
+}
+.intro h1 { grid-area: name; font-size: 2.25rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.meta { grid-area: meta; font-size: 0.9rem; color: var(--text-3); margin: 0.5rem 0 0; }
+.contact { grid-area: contact; }
+.summary { grid-area: summary; margin: 1rem 0 0; font-family: var(--serif); font-size: 1rem; line-height: 1.55; color: var(--text); }
+.summary a { font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.summary a:hover { text-decoration-color: currentColor; }
+.summary p { margin: 0; }
+.summary p + p { margin-top: 0.75em; }
+/* The photo fills the header's height, so it grows and shrinks with the summary.
+   height: 0 keeps it from pushing the rows taller; min-height then stretches it. */
+.photo { grid-area: photo; width: 240px; height: 0; min-height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 6px; }
+
+.icon { width: 1.05em; height: 1.05em; flex-shrink: 0; }
+
+.contact { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.92rem; }
+.contact a { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+/* Availability */
+.availability {
+  margin: 1.5rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--ink);
+  background: var(--ink-tint);
+}
+.availability-inner { display: flex; flex-wrap: nowrap; gap: 0.75rem 1.25rem; align-items: center; justify-content: space-between; }
+.availability p { margin: 0; flex: 1 1 auto; font-size: 0.95rem; }
+.cta { display: flex; flex-direction: column; gap: 0.5rem; }
+/* Buttons sit stacked beside the text; when the box gets too narrow for that,
+   they drop under the text in a row. */
+.availability { container-type: inline-size; }
+@container (max-width: 560px) {
+  .availability-inner { flex-wrap: wrap; }
+  .availability-inner .cta { flex-direction: row; }
+}
+.button {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.4rem 0.8rem; border: 1px solid var(--ink); border-radius: 6px;
+  font-size: 0.88rem; background: var(--surface); color: var(--ink); white-space: nowrap;
+}
+.button:hover { background: var(--ink); color: var(--surface); text-decoration: none; }
+
+/* Sections */
+section { margin-top: 2.75rem; }
+h2 { font-size: 1.35rem; margin: 0 0 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--rule); }
+
+/* News */
+.news {
+  list-style: none; margin: 0; padding: 0 0.75rem 0 0;
+  position: relative;
+  max-height: 8.75rem; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--text-3) transparent;
+}
+.news:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.news-hint { margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--text-3); }
+.news-hint::after { content: " ↓"; }
+.news-hint.is-done { visibility: hidden; }
+.news li { display: grid; grid-template-columns: 6.75rem minmax(0, 1fr); gap: 0.75rem; padding: 0.3rem 0; font-size: 0.95rem; }
+.news .date { font-family: var(--mono); font-size: 0.8rem; color: var(--text-3); padding-top: 0.15rem; }
+/* Month and year in their own fixed-width slots so every year lines up. */
+.news .month { display: inline-block; width: 5ch; }
+.news p { margin: 0; }
+
+/* Publications */
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pub { padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+.pub:first-child { border-top: 0; padding-top: 0.2rem; }
+.pub p { margin: 0; }
+.pub-title { font-family: var(--serif); font-size: 1.08rem; line-height: 1.45; }
+.venue {
+  font-family: var(--mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.01em;
+  padding: 0.1rem 0.4rem; border-radius: 4px; margin-right: 0.3rem;
+  background: var(--ink-tint); color: var(--ink); vertical-align: 0.12em; white-space: nowrap;
+}
+.pub-authors { font-size: 0.9rem; color: var(--text-2); margin-top: 0.25rem !important; }
+.pub-authors strong { color: var(--text); font-weight: 600; }
+.pub-where { font-size: 0.88rem; color: var(--text-3); }
+.pub-extras { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 0.4rem; font-size: 0.88rem; }
+.pub-links .sep { color: var(--text-3); margin: 0 0.45rem; }
+.badges { display: inline-flex; gap: 0.35rem; }
+.badges img { display: block; border-radius: 50%; }
+.aside-note { font-size: 0.88rem; color: var(--text-3); margin: 1rem 0 0; }
+
+/* Service */
+.service { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); gap: 0.35rem 1rem; margin: 0; font-size: 0.95rem; }
+.service dt { color: var(--text-2); }
+.service dd { margin: 0; }
+
+/* Experience */
+.experience { list-style: none; margin: 0; padding: 0; font-size: 0.95rem; }
+.experience li { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); gap: 1rem; padding: 0.25rem 0; }
+.experience p { margin: 0; }
+.exp-dates { color: var(--text-2); white-space: nowrap; }
+.exp-role strong { font-weight: 600; }
+.exp-unit, .exp-note { color: var(--text-3); font-size: 0.9rem; margin-top: 0.15rem !important; }
+
+.footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.82rem; color: var(--text-3); }
+.footer p { margin: 0; }
+
+@media (max-width: 640px) {
+  .page { padding-top: 1.75rem; }
+  .sitenav-inner { padding: 0 1rem; }
+  .intro {
+    grid-template-columns: minmax(0, 1fr) 92px;
+    grid-template-areas: "name photo" "meta photo" "contact contact" "summary summary";
+    grid-template-rows: auto 1fr auto auto;
+    column-gap: 1rem;
+  }
+  .intro { min-height: 0; }
+  .photo { width: 92px; height: 115px; min-height: 0; }
+  .intro h1 { font-size: 1.75rem; }
+  .news li { grid-template-columns: 5.75rem minmax(0, 1fr); gap: 0.6rem; }
+  .news .date { font-size: 0.74rem; }
+  .service { grid-template-columns: 1fr; gap: 0; }
+  .service dd { margin-bottom: 0.5rem; }
+  .experience li { grid-template-columns: 1fr; gap: 0; padding-bottom: 0.5rem; }
+}

@@ -1,0 +1,39 @@
+baseURL = "https://www.martinputra.com/"
+languageCode = "en-us"
+title = "Martin L. Putra"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "section", "RSS"]
+
+[params]
+  description = "Martin L. Putra is a computer science PhD student at the University of Chicago (graduating December 2026), working with Robert L. Grossman and Haryadi S. Gunawi. His work focuses on optimizing cost and execution time of large-scale data-intensive systems, most recently for one of the world's largest cancer data platform (NCI GDC). He has also worked on cutting tail-latency in flash storage systems."
+  summary = "I'm a computer science PhD student at the University of Chicago, working with [Robert L. Grossman](https://www.rgrossman.com/) and [Haryadi S. Gunawi](https://people.cs.uchicago.edu/~haryadi/). I also work closely with [In Kee Kim](https://inkeekim.github.io/) from the University of Georgia. **I am graduating in December 2026**. My research focuses on optimizing cost and execution time of large-scale data-intensive systems. Most recently, I worked on optimizing the pipeline execution system in [NCI Genomics Data Commons (GDC)](https://portal.gdc.cancer.gov/), one of the world's largest cancer data platforms. In the past, I have also worked on cutting tail latency in SSD storage systems. My works have been published in SOSP, ACM TOS, IEEE HiPC, and IEEE BIBE."
+  degree = "Ph.D. in Computer Science, University of Chicago (Dec. 2026)"
+  availability = "**I'm on the job market! I'm looking for a postdoc, industry research, or Ph.D.-level engineering roles.** I'm available starting from January 2027. Willing to relocate across the globe."
+  email = "martinluttap@uchicago.edu"
+  photo = "img/martin.jpg"
+  cv = "uploads/cv-martin-putra.pdf"
+  resume = "uploads/resume-martin-putra.pdf"
+  updated = "November 2026"
+
+  [[params.links]]
+    name = "Email"
+    icon = "mail"
+    url = "mailto:martinluttap@uchicago.edu"
+  [[params.links]]
+    name = "Google Scholar"
+    icon = "scholar"
+    url = "https://scholar.google.com/citations?user=HBBQYUsAAAAJ"
+  [[params.links]]
+    name = "GitHub"
+    icon = "github"
+    url = "https://github.com/martinluttap"
+  [[params.links]]
+    name = "LinkedIn"
+    icon = "linkedin"
+    url = "https://www.linkedin.com/in/martin-lutta-putra/"
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[minify]
+  minifyOutput = true

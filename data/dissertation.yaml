@@ -1,0 +1,9 @@
+# Hidden until the degree is conferred. To publish: set show to true and copy
+# the PDF to static/papers/dissertation-putra-2026.pdf.
+show: false
+venue: Ph.D. thesis
+title: "Scaling CPU Usage in Genomics Workflows"
+authors: [Martin L. Putra]
+where: Ph.D. Dissertation, Department of Computer Science, The University of Chicago, December 2026
+note: "Committee: Robert L. Grossman, Haryadi S. Gunawi, In Kee Kim"
+pdf: /papers/dissertation-putra-2026.pdf

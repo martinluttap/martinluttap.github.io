@@ -1,0 +1,162 @@
+{{- $p := site.Params -}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }}</title>
+  <meta name="description" content="{{ $p.description }}">
+  <link rel="canonical" href="{{ site.BaseURL }}">
+  <link rel="icon" href="{{ "favicon-32.png" | relURL }}" type="image/png" sizes="32x32">
+  <link rel="icon" href="{{ "favicon-48.png" | relURL }}" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ site.Title }}">
+  <meta property="og:description" content="{{ $p.description }}">
+  <meta property="og:url" content="{{ site.BaseURL }}">
+  <meta property="og:image" content="{{ $p.photo | absURL }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <script type="application/ld+json">
+  {{- $same := slice -}}
+  {{- range $p.links }}{{ if not (hasPrefix .url "mailto:") }}{{ $same = $same | append .url }}{{ end }}{{ end -}}
+  {{- dict "@context" "https://schema.org" "@type" "Person" "name" site.Title "url" site.BaseURL "image" ($p.photo | absURL) "email" $p.email "sameAs" $same "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "University of Chicago") "knowsAbout" (slice "Computer systems" "Cluster resource management" "Systems for genomics" "Storage systems" "Operating systems") | jsonify | safeJS -}}
+  </script>
+</head>
+<body>
+<nav class="sitenav" aria-label="Sections">
+  <div class="sitenav-inner">
+    <ul>
+      <li><a href="#top">About</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#publications">Publications</a></li>
+      {{- with site.Data.dissertation }}{{ if .show }}<li><a href="#dissertation">Dissertation</a></li>{{ end }}{{ end }}
+      {{- with site.Data.experience }}<li><a href="#experience">Experience</a></li>{{ end }}
+      <li><a href="#service">Service</a></li>
+      <li><a href="{{ $p.cv | relURL }}">CV</a></li>
+    </ul>
+  </div>
+</nav>
+<main class="page" id="top">
+
+  <header class="intro">
+    <h1>{{ site.Title }}</h1>
+    <p class="meta">{{ $p.degree | markdownify }}{{ with $p.advisors }}. {{ . | markdownify }}{{ end }}</p>
+    <ul class="contact" aria-label="Contact and profiles">
+      {{- range $p.links }}
+      <li><a href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} rel="me noopener"{{ end }}>{{ partial "icon.html" .icon }}<span>{{ .name }}</span></a></li>
+      {{- end }}
+    </ul>
+    <div class="summary">{{ $p.summary | markdownify }}</div>
+    <img class="photo" src="{{ $p.photo | relURL }}" width="400" height="500" alt="Portrait of {{ site.Title }}">
+  </header>
+
+  <aside class="availability">
+    <div class="availability-inner">
+      <p>{{ $p.availability | markdownify }}</p>
+      <div class="cta">
+        <a class="button" href="{{ $p.cv | relURL }}">{{ partial "icon.html" "file" }}Academic CV</a>
+        <a class="button" href="{{ $p.resume | relURL }}">{{ partial "icon.html" "file" }}Industry Resume</a>
+      </div>
+    </div>
+  </aside>
+
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news" tabindex="0" aria-label="News, newest first (scrollable)" data-visible="4">
+      {{- range site.Data.news }}
+      {{- $w := split (trim .date " ") " " -}}
+      {{- $year := index $w (sub (len $w) 1) -}}
+      {{- $month := delimit (first (sub (len $w) 1) $w) " " }}
+      <li><span class="date"><span class="month">{{ $month }}</span><span class="year">{{ $year }}</span></span><span>{{ .text | markdownify }}</span></li>
+      {{- end }}
+    </ul>
+    {{- if gt (len site.Data.news) 4 }}
+    <p class="news-hint">Scroll for older news</p>
+    {{- end }}
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <ol class="pubs">
+      {{- range site.Data.publications }}{{ partial "pub.html" . }}{{ end }}
+    </ol>
+  </section>
+
+  {{- with site.Data.preprints }}
+  <section id="preprints">
+    <h2>Preprints</h2>
+    <ol class="pubs">
+      {{- range . }}{{ partial "pub.html" . }}{{ end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  {{- with site.Data.dissertation }}{{ if .show }}
+  <section id="dissertation">
+    <h2>Dissertation</h2>
+    <ol class="pubs">{{ partial "pub.html" . }}</ol>
+  </section>
+  {{- end }}{{ end }}
+
+  {{- with site.Data.experience }}
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="experience">
+      {{- range . }}
+      <li>
+        <span class="exp-dates">{{ .dates }}</span>
+        <div>
+          <p class="exp-role"><strong>{{ .role }}</strong>{{ with .org }}, {{ . }}{{ end }}</p>
+          {{- with .unit }}<p class="exp-unit">{{ . }}</p>{{ end }}
+          {{- with .note }}<p class="exp-note">{{ . | markdownify }}</p>{{ end }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <section id="service">
+    <h2>Service</h2>
+    <dl class="service">
+      {{- range site.Data.service }}
+      <dt>{{ .role }}</dt><dd>{{ .items }}</dd>
+      {{- end }}
+    </dl>
+  </section>
+
+  <footer class="footer">
+    <p>© {{ now.Year }} {{ site.Title }} · Last updated {{ $p.updated }}</p>
+  </footer>
+
+</main>
+<script>
+(function () {
+  var list = document.querySelector('.news');
+  if (!list) return;
+  var n = parseInt(list.dataset.visible, 10) || 4;
+  var hint = document.querySelector('.news-hint');
+  function fit() {
+    var items = list.children;
+    if (items.length <= n) { list.style.maxHeight = 'none'; return; }
+    var last = items[n - 1];
+    list.style.maxHeight = (last.offsetTop + last.offsetHeight) + 'px';
+  }
+  function updateHint() {
+    if (hint) hint.classList.toggle('is-done', list.scrollTop + list.clientHeight >= list.scrollHeight - 2);
+  }
+  fit();
+  updateHint();
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(list.children[0] || list);
+  list.addEventListener('scroll', updateHint, { passive: true });
+})();
+</script>
+</body>
+</html>

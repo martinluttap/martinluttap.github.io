@@ -1,0 +1,31 @@
+# Newest first. `text` is Markdown. Use a month when known, else the year or season.
+# - date: Dec 2026
+#   text: Ph.D. in Computer Science to be conferred by the University of Chicago.
+- date: Sep. 2026
+  text: "Our work on dynamic CPU allocation for genomics workflows, [GenoX](/papers/hipc26-genox.pdf), is accepted to IEEE HiPC 2026!"
+- date: Aug. 2026
+  text: I successfully defended my dissertation!
+- date: Aug. 2026
+  text: Serving on the EuroSys '26 Artifact Evaluation Committee!
+- date: May 2025
+  text: Serving on the ASPLOS '25 Artifact Evaluation Committee!
+- date: Aug. 2024
+  text: Serving on the SOSP '24 Artifact Evaluation Committee!
+- date: June 2024
+  text: I'm named as UCSC Summer of Reproducibility (SoR) 2024 Fellow. Check out our proposal [here](https://drive.google.com/file/d/1LmOpCKv09ZGKlkG6VNleWBZ792nIuVOf/view?usp=sharing)! 
+- date: Oct. 2023
+  text: Presented our work on semi-automated CWL-to-Nextflow translator, [CNT](/papers/bibe23-cnt.pdf), at IEEE BIBE 2023.
+- date: June 2023
+  text: I will be co-leading a UC Santa Cruz Summer of Reproducibility (SoR) project! Check out our project [here](https://ucsc-ospo.github.io/project/osre23/uga/genomicswfmodels/).
+- date: Apr. 2023
+  text: I'm serving on the USENIX ATC '23 Artifact Evaluation Committee.
+- date: Jan. 2023
+  text: Extended IODA paper published in [ACM Transactions on Storage](https://doi.org/10.1145/3568427)!
+- date: June 2022
+  text: I'm serving as a mentor at UChicago Data Science Institute Summer Lab.
+- date: Dec. 2022
+  text: Received my M.Sc. in Computer Science.
+- date: Oct. 2021
+  text: "[IODA](https://huaicheng.github.io/p/sosp21-ioda.pdf) is accepted at SOSP '21! We earned all three ACM artifact badges."
+- date: Oct. 2020
+  text: I'm starting my Ph.D. in Computer Science at the University of Chicago! I'll be working with Robert L. Grossman and Haryadi S. Gunawi. Many thanks to [Huaicheng Li](https://huaicheng.github.io/) for his incredible mentorship!

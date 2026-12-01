@@ -1,0 +1,43 @@
+# Newest first. Use "Martin L. Putra" exactly in `authors` so it's highlighted.
+# The "Paper" link points to `pdf` if set, otherwise to `publisher` (DOI or venue page).
+# `links` holds any extra links (Slides, Talk, Code, ...).
+# badges: any of available, functional, reproduced (ACM artifact badges).
+- venue: HiPC '26
+  title: "GenoX: Exploiting Thread Signals for Dynamic CPU Scaling in Genomics Workflows"
+  authors: [Martin L. Putra, In Kee Kim, Haryadi S. Gunawi, Robert L. Grossman]
+  where: The 33rd IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC), 2026
+  note: To appear
+  pdf: /papers/hipc26-genox.pdf
+  links:
+    - { name: Code, url: "https://github.com/martinluttap/GenoX-Artifacts" }
+
+- venue: BIBE '23
+  title: "CNT: Semi-Automatic Translation from CWL to Nextflow for Genomic Workflows"
+  authors: [Martin L. Putra, In Kee Kim, Haryadi S. Gunawi, Robert L. Grossman]
+  where: The 23rd IEEE International Conference on Bioinformatics and Bioengineering (BIBE), 2023
+  pdf: /papers/bibe23-cnt.pdf
+  publisher: https://doi.org/10.1109/BIBE60311.2023.00012
+  links:
+    - { name: Slides, url: "/papers/bibe23-cnt-slides.pptx" }
+    - { name: Talk, url: "/papers/bibe23-cnt-talk.mp4" }
+    - { name: Code, url: "https://github.com/martinluttap/cnt-translation-suite" }
+
+- venue: TOS '23
+  title: "Extending and Programming the NVMe I/O Determinism Interface for Flash Arrays"
+  authors: [Huaicheng Li, Martin L. Putra, Ronald Shi, Fadhil I. Kurnia, Xing Lin, Jaeyoung Do, Achmad I. Kistijantoro, Gregory R. Ganger, Haryadi S. Gunawi]
+  where: ACM Transactions on Storage (TOS) 19(1), Article 5, 2023
+  publisher: https://doi.org/10.1145/3568427
+
+- venue: SOSP '21
+  title: "IODA: A Host/Device Co-Design for Strong Predictability Contract on Modern Flash Storage"
+  authors: [Huaicheng Li, Martin L. Putra, Ronald Shi, Xing Lin, Gregory R. Ganger, Haryadi S. Gunawi]
+  where: The 28th ACM Symposium on Operating Systems Principles (SOSP), 2021
+  badges: [available, functional, reproduced]
+  pdf: https://huaicheng.github.io/p/sosp21-ioda.pdf
+  publisher: https://doi.org/10.1145/3477132.3483573
+  links:
+    - { name: Slides, url: "https://huaicheng.github.io/s/sosp21-ioda-slides.pdf" }
+    - { name: Talk, url: "https://www.youtube.com/watch?v=Scv2M8QIZqE" }
+    - { name: Short talk, url: "https://www.youtube.com/watch?v=it_A3rpa9MQ" }
+    - { name: Poster, url: "https://huaicheng.github.io/p/sosp21-ioda-poster.pdf" }
+    - { name: Code, url: "https://github.com/MoatLab/IODA-SOSP21-AE" }

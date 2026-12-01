@@ -1,0 +1,14 @@
+# Newest first. `dates` sits in the left column; `org`, `unit`, and `note` are optional.
+# `note` accepts Markdown (bold, links).
+- dates: Oct. 2020 – Dec. 2026
+  role: PhD Student
+  org: University of Chicago
+  note: "Research focus: optimizing cost and execution time of large-scale genomics data processing systems."
+- dates: June 2024 - Aug. 2024
+  role: Summer Reproducibility Fellow
+  org: University of California, Santa Cruz (remote)
+  note: Worked on scalable performance benchmarking systems for genomics workflows. 
+- dates: Oct. 2020 – June 2024
+  role: Graduate Research Assistant
+  org: Center for Translational Data Science (CTDS)
+  note: Worked on Genomics Data Commons (GDC)'s pipeline automation system. 

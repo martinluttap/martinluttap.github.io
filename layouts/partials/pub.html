@@ -1,0 +1,31 @@
+<li class="pub">
+  <p class="pub-title"><span class="venue">{{ .venue }}</span> {{ .title }}</p>
+  <p class="pub-authors">
+    {{- $n := len .authors -}}
+    {{- range $i, $a := .authors -}}
+      {{- if eq $a "Martin L. Putra" }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end -}}
+      {{- if lt (add $i 1) $n }}, {{ end -}}
+    {{- end -}}
+  </p>
+  <p class="pub-where">{{ .where }}{{ with .note }} <em>({{ . }})</em>{{ end }}</p>
+  {{- $links := slice -}}
+  {{- with or .pdf .publisher }}{{ $links = $links | append (dict "name" "Paper" "url" .) }}{{ end -}}
+  {{- range .links }}{{ $links = $links | append . }}{{ end -}}
+  {{- if or $links .badges }}
+  <div class="pub-extras">
+    {{- with $links }}
+    <span class="pub-links">
+      {{- range $i, $l := . }}{{ if $i }}<span class="sep" aria-hidden="true">·</span>{{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end -}}
+    </span>
+    {{- end }}
+    {{- with .badges }}
+    <span class="badges">
+      {{- range . }}
+      {{- $label := index (dict "available" "ACM Artifacts Available" "functional" "ACM Artifacts Evaluated – Functional" "reproduced" "ACM Results Reproduced") . }}
+      <a href="https://www.acm.org/publications/policies/artifact-review-and-badging-current" title="{{ $label }}"><img src="{{ printf "img/badges/acm-%s.jpg" . | relURL }}" width="38" height="38" alt="{{ $label }}" loading="lazy"></a>
+      {{- end }}
+    </span>
+    {{- end }}
+  </div>
+  {{- end }}
+</li>
